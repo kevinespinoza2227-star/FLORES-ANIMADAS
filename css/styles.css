@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap');
+
+:root {
+  --purple-deep:    #2d0057;
+  --purple-mid:     #6a0dad;
+  --purple-light:   #bf7fff;
+  --neon-violet:    #cc44ff;
+  --neon-glow:      #ee88ff;
+  --neon-core:      #ffffff;
+  --petal-1:        #9b30d9;
+  --petal-2:        #c86bff;
+  --petal-3:        #7b1fa2;
+  --petal-dark:     #4a0080;
+  --leaf:           #2e7d32;
+  --leaf-light:     #66bb6a;
+  --bg-top:         #0a0015;
+  --bg-bottom:      #1a003a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 20% 80%, #1a0035 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, #0d0028 0%, transparent 60%),
+              linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ── Partículas de fondo ── */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--neon-violet);
+  opacity: 0;
+  animation: floatParticle var(--dur, 8s) var(--delay, 0s) infinite ease-in-out;
+}
+
+@keyframes floatParticle {
+  0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+}
+
+/* ── Escena principal ── */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════
+   FLORES SVG – contenedor
+══════════════════════════════════ */
+.garden {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 75%;
+  pointer-events: none;
+}
+
+.flower-wrap {
+  position: absolute;
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+/* Balanceo suave de cada flor */
+.flower-wrap:nth-child(1)  { left: 3%;  animation: sway 5.2s 0.0s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(2)  { left: 10%; animation: sway 4.7s 0.5s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(3)  { left: 18%; animation: sway 5.8s 1.0s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(4)  { left: 26%; animation: sway 4.3s 0.3s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(5)  { left: 34%; animation: sway 5.5s 0.8s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(6)  { left: 43%; animation: sway 4.9s 0.1s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(7)  { left: 52%; animation: sway 5.1s 0.6s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(8)  { left: 61%; animation: sway 4.6s 1.2s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(9)  { left: 70%; animation: sway 5.4s 0.4s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(10) { left: 79%; animation: sway 4.8s 0.9s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(11) { left: 87%; animation: sway 5.3s 0.2s ease-in-out infinite alternate; }
+.flower-wrap:nth-child(12) { left: 93%; animation: sway 4.5s 0.7s ease-in-out infinite alternate; }
+
+@keyframes sway {
+  0%   { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg);  }
+}
+
+/* ── SVG de la flor ── */
+.flower-svg { overflow: visible; }
+
+/* Tallo */
+.stem { stroke: #2d6a30; stroke-width: 3; fill: none; stroke-linecap: round; }
+
+/* Hojas */
+.leaf {
+  fill: var(--leaf);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+  animation: leafBreath 4s ease-in-out infinite alternate;
+}
+.leaf-2 { animation-delay: 1s; }
+
+@keyframes leafBreath {
+  0%   { transform: scaleX(1); }
+  100% { transform: scaleX(1.08); }
+}
+
+/* Pétalos */
+.petal {
+  transform-origin: 50% 90%;
+  animation: petalOpen 3s cubic-bezier(.4,0,.2,1) forwards,
+             petalBreath 4s 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px rgba(180,60,255,.5));
+}
+
+@keyframes petalOpen {
+  0%   { transform: scaleY(0) rotate(0deg); opacity: 0; }
+  60%  { opacity: 1; }
+  100% { transform: scaleY(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes petalBreath {
+  0%   { transform: scaleY(1) scaleX(1); }
+  100% { transform: scaleY(1.04) scaleX(1.03); }
+}
+
+/* Pistilo */
+.pistil {
+  animation: pistilGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pistilGlow {
+  0%   { filter: drop-shadow(0 0 4px #ffee77); }
+  100% { filter: drop-shadow(0 0 12px #ffe033) drop-shadow(0 0 20px #ff8800); }
+}
+
+/* ══════════════════════════════════
+   TEXTO CENTRAL CON NEÓN
+══════════════════════════════════ */
+.text-center {
+  position: relative;
+  text-align: center;
+  z-index: 10;
+  margin-bottom: 10vh;
+  user-select: none;
+}
+
+.title-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: var(--neon-core);
+  line-height: 1;
+  animation: neonFlicker 3s ease-in-out infinite;
+  text-shadow:
+    0 0 7px  var(--neon-core),
+    0 0 14px var(--neon-glow),
+    0 0 30px var(--neon-violet),
+    0 0 60px var(--neon-violet),
+    0 0 90px var(--purple-mid),
+    0 0 120px var(--purple-deep);
+}
+
+.title-serif {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 2rem);
+  font-style: italic;
+  color: var(--purple-light);
+  letter-spacing: 0.3em;
+  margin-top: 0.4em;
+  animation: neonFlicker2 4s 1s ease-in-out infinite;
+  text-shadow:
+    0 0 6px  var(--purple-light),
+    0 0 16px var(--neon-violet),
+    0 0 35px var(--purple-mid);
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.7rem, 1.5vw, 1.1rem);
+  color: #d4a8ff;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-top: 1em;
+  animation: neonFlicker3 5s 0.5s ease-in-out infinite;
+  text-shadow:
+    0 0 5px #d4a8ff,
+    0 0 15px var(--neon-violet),
+    0 0 30px var(--purple-mid);
+}
+
+/* Parpadeo tipo neón de tubo de gas */
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 7px  var(--neon-core),
+      0 0 14px var(--neon-glow),
+      0 0 30px var(--neon-violet),
+      0 0 60px var(--neon-violet),
+      0 0 90px var(--purple-mid),
+      0 0 120px var(--purple-deep);
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    opacity: 0.85;
+  }
+}
+
+@keyframes neonFlicker2 {
+  0%, 30%, 32%, 80%, 82%, 100% {
+    text-shadow:
+      0 0 6px  var(--purple-light),
+      0 0 16px var(--neon-violet),
+      0 0 35px var(--purple-mid);
+    opacity: 1;
+  }
+  31%, 81% {
+    text-shadow: none;
+    opacity: 0.7;
+  }
+}
+
+@keyframes neonFlicker3 {
+  0%, 40%, 42%, 70%, 72%, 100% {
+    text-shadow:
+      0 0 5px #d4a8ff,
+      0 0 15px var(--neon-violet),
+      0 0 30px var(--purple-mid);
+    opacity: 1;
+  }
+  41%, 71% {
+    text-shadow: none;
+    opacity: 0.6;
+  }
+}
+
+/* Línea decorativa bajo el texto */
+.deco-line {
+  width: min(320px, 70vw);
+  height: 1px;
+  margin: 1em auto 0;
+  background: linear-gradient(90deg, transparent, var(--neon-violet), transparent);
+  box-shadow: 0 0 8px var(--neon-violet), 0 0 16px var(--purple-mid);
+  animation: lineGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes lineGlow {
+  0%   { opacity: 0.5; transform: scaleX(0.8); }
+  100% { opacity: 1;   transform: scaleX(1); }
+}
+
+/* Mariposas flotantes */
+.butterfly {
+  position: absolute;
+  width: 30px;
+  opacity: 0.8;
+  animation: flyPath var(--fly-dur, 12s) var(--fly-delay, 0s) linear infinite;
+  pointer-events: none;
+}
+
+@keyframes flyPath {
+  0%   { transform: translate(-60px, 0px)   rotate(0deg)  scaleX(1); }
+  25%  { transform: translate(30vw, -80px)  rotate(-10deg) scaleX(-1); }
+  50%  { transform: translate(60vw, 20px)   rotate(5deg)  scaleX(1); }
+  75%  { transform: translate(80vw, -60px)  rotate(-5deg) scaleX(-1); }
+  100% { transform: translate(110vw, 10px)  rotate(0deg)  scaleX(1); }
+}
